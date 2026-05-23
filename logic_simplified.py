@@ -24,14 +24,17 @@ def extract_timestamp(line: str):
     return parse_any_date(match.group(1)) if match else None
 
 
+
 def normalize_threshold(value):
     try:
+
         return max(1, int(value))
     except (ValueError, TypeError):
         return 60
 
 
 def classify_gap(gap: float):
+    
     if gap > 3600:
         return "CRITICAL", "Extended System Blackout / High Risk Log Erasure"
     if gap > 600:
